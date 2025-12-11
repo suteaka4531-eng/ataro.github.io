@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テスト</title>
+
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffe6ef;
+    font-family: "Helvetica", "Arial", sans-serif;
+  }
+
+  #game {
+    max-width: 480px;       /* スマホようだいよ*/
+    margin: auto;
+    padding: 20px;
+    background: #fff;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  .text {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  button {
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: #ff8ea3;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  button:active {
+    background: #ff7590;
+  }
+</style>
+
+</head>
+<body>
+
+<div id="game">
+  <h2 id="title">放課後の教室</h2>
+
+  <p id="text" class="text">
+    「なあ、ちょっといい？」  
+    そう声をかけてきたのは、クラスで人気の暁士（あきと）くんだった。
+  </p>
+
+  <div id="choices"></div>
+</div>
+
+<script>
+let scene = 0;
+
+function showScene() {
+  const title = document.getElementById("title");
+  const text = document.getElementById("text");
+  const choices = document.getElementById("choices");
+
+  choices.innerHTML = "";  // ボタンを消す
+
+  if (scene === 0) {
+    title.innerText = "放課後の教室";
+    text.innerText = "「なあ、ちょっといい？」\n暁士くんが少し照れたように近づいてくる。";
+    addChoice("どうしたの？", 1);
+    addChoice("急にどうしたの…？", 1);
+  }
+
+  else if (scene === 1) {
+    title.innerText = "距離が近い…";
+    text.innerText = "「昨日さ……おまえのこと、ずっと考えてて」\n暁士くんはまっすぐ見つめてくる。";
+    addChoice("えっ…", 2);
+    addChoice("な、なんで…？", 2);
+  }
+
+  else if (scene === 2) {
+    title.innerText = "告白";
+    text.innerText = "「好きだよ。…付き合ってほしい」\n放課後の静かな教室に、暁士くんの声が響いた。";
+    addChoice("……はい", 3);
+    addChoice("少し考えさせて", 4);
+  }
+
+  else if (scene === 3) {
+    title.innerText = "エンディングいっち";
+    text.innerText = "あなたは暁士くんの気持ちを受け取った。\n彼は嬉しそうに笑う。";
+    addChoice("最初に戻る", 0);
+  }
+
+  else if (scene === 4) {
+    title.innerText = "エンディングにっち";
+    text.innerText = "「そっか…待ってるから」\n暁士くんは少し寂しそうに微笑んだ。";
+    addChoice("最初に戻る", 0);
+  }
+}
+
+function addChoice(label, nextScene) {
+  const btn = document.createElement("button");
+  btn.innerText = label;
+  btn.onclick = () => {
+    scene = nextScene;
+    showScene();
+  };
+  document.getElementById("choices").appendChild(btn);
+}
+
+showScene();
+</script>
+
+</body>
+</html>
+- [ ] 
